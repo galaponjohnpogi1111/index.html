@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's My Love 🌸</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #ffe0b2, #ff9a8b, #ff6a88);
+}
+
+/* Soft blur overlay */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Message */
+.message {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    color: white;
+    text-shadow: 0 0 30px rgba(255,255,255,0.9);
+    z-index: 5;
+    animation: fadeIn 3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Garden */
+.garden {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 140px;
+    z-index: 3;
+}
+
+/* Gerbera */
+.gerbera {
+    position: relative;
+    width: 180px;
+    height: 320px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+.gerbera:nth-child(2) { animation-duration: 5s; }
+.gerbera:nth-child(3) { animation-duration: 6s; }
+
+@keyframes sway {
+    0% { transform: rotate(-4deg); }
+    100% { transform: rotate(4deg); }
+}
+
+/* Sparkle glow */
+.sparkle {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: 40px;
+    left: -20px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%);
+    border-radius: 50%;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* Stem */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 10px;
+    height: 0;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+    transform: translateX(-50%);
+    border-radius: 5px;
+    animation: growStem 3s ease forwards;
+}
+
+@keyframes growStem {
+    to { height: 200px; }
+}
+
+/* Flower bloom */
+.flower {
+    position: absolute;
+    bottom: 200px;
+    width: 180px;
+    height: 180px;
+    transform: scale(0);
+    animation: bloom 2s ease forwards 2.5s;
+}
+
+@keyframes bloom {
+    to { transform: scale(1); }
+}
+
+/* Outer petals */
+.petal {
+    position: absolute;
+    width: 24px;
+    height: 90px;
+    border-radius: 50%;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+}
+
+/* Inner petals */
+.innerPetal {
+    position: absolute;
+    width: 18px;
+    height: 70px;
+    border-radius: 50%;
+    transform-origin: bottom center;
+    opacity: 0.9;
+}
+
+/* Flower center */
+.center {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: radial-gradient(circle, #4e342e, #1b0000);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 30px rgba(255,200,0,0.6);
+}
+
+/* Fireflies */
+.firefly {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: yellow;
+    border-radius: 50%;
+    box-shadow: 0 0 15px yellow;
+    animation: float 8s infinite ease-in-out alternate;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    from { transform: translateY(0) translateX(0); }
+    to { transform: translateY(-250px) translateX(120px); }
+}
+
+/* Floating glow particles */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    opacity: 0.6;
+    animation: drift 10s linear infinite;
+}
+
+@keyframes drift {
+    from { transform: translateY(0); opacity: 0.6; }
+    to { transform: translateY(-400px); opacity: 0; }
+}
+
+/* Music button */
+#startBtn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    background: rgba(255,255,255,0.85);
+    cursor: pointer;
+    z-index: 6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="message">
+    Happy Valentine’s My Love ❤️
+</div>
+
+<div class="garden">
+    <div class="gerbera" id="g1"></div>
+    <div class="gerbera" id="g2"></div>
+    <div class="gerbera" id="g3"></div>
+</div>
+
+<button id="startBtn">Tap to Start 🌸🎵</button>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createGerbera(id, outer1, outer2, inner1, inner2) {
+    const container = document.getElementById(id);
+
+    container.innerHTML = `
+        <div class="sparkle"></div>
+        <div class="stem"></div>
+        <div class="flower">
+            <div class="center"></div>
+        </div>
+    `;
+
+    const flower = container.querySelector(".flower");
+
+    for (let i = 0; i < 32; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.background =
+            `radial-gradient(circle at top, ${outer1}, ${outer2})`;
+        petal.style.transform =
+            `rotate(${i * 11.25}deg) translateY(-60px)`;
+        flower.appendChild(petal);
+    }
+
+    for (let i = 0; i < 32; i++) {
+        const innerPetal = document.createElement("div");
+        innerPetal.className = "innerPetal";
+        innerPetal.style.background =
+            `radial-gradient(circle at top, ${inner1}, ${inner2})`;
+        innerPetal.style.transform =
+            `rotate(${i * 11.25}deg) translateY(-40px)`;
+        flower.appendChild(innerPetal);
+    }
+}
+
+/* Beautiful realistic blends */
+createGerbera("g1", "#ff4d4d", "#b30000", "#ff9999", "#ff4d4d");
+createGerbera("g2", "#ff9800", "#e65100", "#ffd180", "#ff9800");
+createGerbera("g3", "#ffd600", "#ffab00", "#fff59d", "#ffd600");
+
+/* Fireflies */
+for (let i = 0; i < 25; i++) {
+    const firefly = document.createElement("div");
+    firefly.className = "firefly";
+    firefly.style.left = Math.random() * window.innerWidth + "px";
+    firefly.style.top = Math.random() * window.innerHeight + "px";
+    firefly.style.animationDuration = (Math.random() * 5 + 6) + "s";
+    document.body.appendChild(firefly);
+}
+
+/* Floating particles */
+for (let i = 0; i < 40; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = Math.random() * window.innerWidth + "px";
+    particle.style.top = window.innerHeight + "px";
+    particle.style.animationDuration = (Math.random() * 5 + 8) + "s";
+    document.body.appendChild(particle);
+}
+
+/* Music click-to-start */
+const btn = document.getElementById("startBtn");
+const music = document.getElementById("bgMusic");
+
+btn.addEventListener("click", () => {
+    music.volume = 0;
+    music.play();
+    btn.style.display = "none";
+
+    let fade = setInterval(() => {
+        if (music.volume < 1) {
+            music.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+});
+</script>
+
+</body>
+</html>
